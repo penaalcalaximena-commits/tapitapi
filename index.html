@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TapiTapi | Tu antojo, tu tapioca</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Trebuchet MS', Arial, sans-serif;
+  background: #fffaf8;
+  color: #604b58;
+}
+
+/* PANTALLA DE BIENVENIDA */
+
+.bienvenida {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: #f8c9d9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  animation: desaparecer 1s ease 2.5s forwards;
+}
+
+.bienvenida h1 {
+  position: relative;
+  z-index: 3;
+  font-size: clamp(45px, 10vw, 100px);
+  color: white;
+  letter-spacing: 8px;
+  text-shadow: 3px 5px 0 #d987aa;
+  animation: aparecer 1.2s ease;
+}
+
+.cortina {
+  position: absolute;
+  top: 0;
+  width: 51%;
+  height: 100%;
+  background: linear-gradient(135deg,#f3a9c4,#e9a8c8);
+  z-index: 2;
+}
+
+.cortina.izquierda {
+  left: 0;
+  animation: abrirIzquierda 1.8s ease 1.3s forwards;
+}
+
+.cortina.derecha {
+  right: 0;
+  animation: abrirDerecha 1.8s ease 1.3s forwards;
+}
+
+@keyframes abrirIzquierda {
+  to { transform: translateX(-100%); }
+}
+
+@keyframes abrirDerecha {
+  to { transform: translateX(100%); }
+}
+
+@keyframes desaparecer {
+  to {
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+@keyframes aparecer {
+  from { opacity: 0; transform: scale(.7); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* ENCABEZADO */
+
+header {
+  background: white;
+  padding: 17px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-shadow: 0 3px 15px #00000010;
+}
+
+.logo {
+  color: #e57da4;
+  font-size: 30px;
+  font-weight: 900;
+}
+
+.logo span { color: #a88bd0; }
+
+nav {
+  display: flex;
+  gap: 23px;
+  align-items: center;
+}
+
+nav a {
+  color: #735c69;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+nav a:hover { color: #e57da4; }
+
+.carrito-btn {
+  border: none;
+  padding: 12px 20px;
+  border-radius: 25px;
+  background: #f8c9d9;
+  color: #704c5c;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* INICIO */
+
+.inicio {
+  min-height: 470px;
+  padding: 90px 10%;
+  background: linear-gradient(120deg,#ffe3ec,#fff0df,#eee4ff);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.inicio-contenido {
+  max-width: 850px;
+}
+
+.inicio h1 {
+  font-size: 48px;
+  color: #b6759a;
+  margin-bottom: 25px;
+}
+
+.inicio p {
+  font-size: 18px;
+  line-height: 1.9;
+  color: #725b69;
+}
+
+.decoracion {
+  font-size: 32px;
+  margin-bottom: 20px;
+}
+
+/* TITULOS */
+
+.titulo {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.titulo h2 {
+  color: #bf7a9e;
+  font-size: 37px;
+  margin-bottom: 10px;
+}
+
+.titulo p {
+  color: #99828f;
+}
+
+/* PRODUCTOS */
+
+.productos {
+  padding: 75px 7%;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 24px;
+}
+
+.producto {
+  background: white;
+  border-radius: 23px;
+  overflow: hidden;
+  box-shadow: 0 5px 22px #9d71821b;
+  transition: .3s;
+}
+
+.producto:hover {
+  transform: translateY(-7px);
+}
+
+.producto img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.info {
+  padding: 20px;
+}
+
+.info h3 {
+  font-size: 25px;
+  color: #c27499;
+  margin-bottom: 10px;
+}
+
+.info p {
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 13px;
+}
+
+.ingredientes {
+  background: #fff2f7;
+  padding: 12px;
+  border-radius: 13px;
+  font-size: 13px;
+  line-height: 1.6;
+  min-height: 105px;
+}
+
+.precio {
+  color: #9478bd;
+  font-weight: bold;
+  font-size: 21px;
+  margin-top: 15px;
+}
+
+.info button {
+  width: 100%;
+  margin-top: 15px;
+  padding: 13px;
+  border: none;
+  border-radius: 25px;
+  background: #f5c0d4;
+  color: #70495b;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.info button:hover {
+  background: #eaa1bd;
+}
+
+/* PERSONALIZACION */
+
+.personaliza {
+  padding: 75px 7%;
+  background: #f2eaff;
+}
+
+.formulario {
+  max-width: 680px;
+  margin: auto;
+  padding: 35px;
+  background: white;
+  border-radius: 25px;
+  box-shadow: 0 5px 20px #00000010;
+}
+
+.formulario label.titulo-campo {
+  display: block;
+  font-weight: bold;
+  margin: 20px 0 10px;
+  color: #936d91;
+}
+
+select {
+  width: 100%;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid #e8cce0;
+  background: #fffafd;
+  color: #654e60;
+  font-size: 15px;
+}
+
+.opcion {
+  padding: 13px;
+  background: #fff5f9;
+  border-radius: 12px;
+  margin: 10px 0;
+}
+
+.opcion label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.opcion input {
+  accent-color: #df82a8;
+  width: 17px;
+  height: 17px;
+}
+
+.agregar {
+  width: 100%;
+  padding: 16px;
+  border: none;
+  border-radius: 25px;
+  margin-top: 25px;
+  background: #e987aa;
+  color: white;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* CARRITO */
+
+.carrito {
+  padding: 75px 7%;
+  background: #fff1e6;
+}
+
+.carrito-contenido {
+  max-width: 850px;
+  margin: auto;
+  background: white;
+  padding: 28px;
+  border-radius: 23px;
+}
+
+.item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 18px 5px;
+  border-bottom: 1px solid #eee0e8;
+}
+
+.item small {
+  display: block;
+  line-height: 1.6;
+  color: #98838e;
+  margin-top: 6px;
+}
+
+.item button {
+  border: none;
+  padding: 9px 12px;
+  background: #ffe1e9;
+  color: #9d5675;
+  border-radius: 12px;
+  cursor: pointer;
+  margin-top: 8px;
+}
+
+.total {
+  text-align: right;
+  color: #aa75a1;
+  font-size: 27px;
+  font-weight: bold;
+  padding: 25px 0;
+}
+
+.vacio {
+  text-align: center;
+  padding: 25px;
+  color: #99858e;
+}
+
+.comprar {
+  width: 100%;
+  padding: 17px;
+  background: #8acba4;
+  color: white;
+  border: none;
+  border-radius: 20px;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* PIE */
+
+footer {
+  text-align: center;
+  background: #79617c;
+  color: white;
+  padding: 35px 15px;
+}
+
+footer h2 {
+  font-size: 30px;
+  margin-bottom: 12px;
+}
+
+footer p { margin: 8px; }
+
+@media(max-width:950px) {
+  .grid { grid-template-columns: repeat(2,1fr); }
+}
+
+@media(max-width:600px) {
+  header {
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 13px 5%;
+  }
+
+  nav {
+    width: 100%;
+    justify-content: center;
+    gap: 13px;
+    flex-wrap: wrap;
+    font-size: 13px;
+  }
+
+  .inicio { padding: 65px 7%; }
+  .inicio h1 { font-size: 37px; }
+
+  .grid { grid-template-columns: 1fr; }
+
+  .productos,.personaliza,.carrito {
+    padding: 55px 5%;
+  }
+
+  .formulario { padding: 22px; }
+
+  .titulo h2 { font-size: 29px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- BIENVENIDA Y CORTINAS -->
+
+<div class="bienvenida">
+  <h1>TAPITAPI 🧋</h1>
+  <div class="cortina izquierda"></div>
+  <div class="cortina derecha"></div>
+</div>
+
+<!-- MENU -->
+
+<header>
+  <div class="logo">Tapi<span>Tapi</span> 🧋</div>
+
+  <nav>
+    <a href="#inicio">Inicio</a>
+    <a href="#productos">Malteadas</a>
+    <a href="#personaliza">Personaliza</a>
+    <a href="#carrito">Carrito</a>
+  </nav>
+
+  <button class="carrito-btn" onclick="irCarrito()">
+    🛒 <span id="contador">0</span>
+  </button>
+</header>
+
+<!-- INICIO: SOLO NOSOTROS -->
+
+<section class="inicio" id="inicio">
+  <div class="inicio-contenido">
+
+    <div class="decoracion">🧋 🍓 🍑 🥭</div>
+
+    <h1>¿Quiénes somos?</h1>
+
+    <p>
+      ¡Hola! Somos <b>TapiTapi</b>, un emprendimiento dedicado
+      a la elaboración y venta de deliciosas malteadas con
+      tapioca, creado para ofrecer una experiencia diferente,
+      divertida y llena de sabor.
+      <br><br>
+      Nos encanta combinar ingredientes deliciosos con
+      diferentes sabores de frutas para crear bebidas que
+      puedas disfrutar en cualquier momento.
+      <br><br>
+      Nuestra misión es ofrecer productos de calidad,
+      con precios accesibles y opciones para que cada
+      cliente pueda personalizar su bebida como más le guste.
+      <br><br>
+      <b>¡En TapiTapi cada sorbo tiene un toque especial!</b>
+    </p>
+
+  </div>
+</section>
+
+<!-- CATALOGO -->
+
+<section class="productos" id="productos">
+
+  <div class="titulo">
+    <h2>¡Conoce nuestras malteadas! </h2>
+    <p>Cuatro sabores especiales hechos para ti.</p>
+  </div>
+
+  <div class="grid">
+
+    <!-- FRESILU -->
+
+<div class="producto">
+  <img src="imagenes/fresilu.jpeg" alt="Malteada de fresa">
+        
+
+      <div class="info">
+        <h3>🍓 Fresilu</h3>
+
+        <p>Una bebida dulce, cremosa y refrescante con el delicioso sabor de la fresa.</p>
+
+        <div class="ingredientes">
+          <b>Ingredientes:</b><br>
+          Fresas, leche, helado de vainilla,
+          tapioca y jarabe de fresa.
+        </div>
+
+        <div class="precio">Desde $35 MXN</div>
+
+        <button onclick="elegir('Fresilu')">
+          Personalizar bebida
+        </button>
+      </div>
+    </div>
+
+    <!-- MANGUS -->
+
+<div class="producto">
+  <img src="imagenes/mangus.jpeg" alt="Malteada de mango">
+        
+
+      <div class="info">
+        <h3>🥭 Mangus</h3>
+
+        <p>El toque tropical del mango en una combinación deliciosa y refrescante.</p>
+
+        <div class="ingredientes">
+          <b>Ingredientes:</b><br>
+          Mango, leche, helado de vainilla,
+          tapioca y jarabe de mango.
+        </div>
+
+        <div class="precio">Desde $35 MXN</div>
+
+        <button onclick="elegir('Mangus')">
+          Personalizar bebida
+        </button>
+      </div>
+    </div>
+
+    <!-- BAYA MIA -->
+
+<div class="producto">
+  <img src="imagenes/baya-mia.jpeg" alt="Malteada de frutos rojos">
+        
+
+      <div class="info">
+        <h3>🫐 Baya Mía</h3>
+
+        <p>Una mezcla de frutos rojos con un sabor dulce y ligeramente ácido.</p>
+
+        <div class="ingredientes">
+          <b>Ingredientes:</b><br>
+          Fresas, moras, frambuesas,
+          leche, tapioca y jarabe de frutos rojos.
+        </div>
+
+        <div class="precio">Desde $35 MXN</div>
+
+        <button onclick="elegir('Baya Mía')">
+          Personalizar bebida
+        </button>
+      </div>
+    </div>
+
+    <!-- DURAZNELA -->
+
+<div class="producto">
+  <img src="imagenes/duraznela.jpeg" alt="Malteada de durazno">
+
+  <div class="info">
+    <h3>🍑 Duraznela</h3>
+
+    <p>Una malteada suave y deliciosa con el sabor dulce del durazno.</p>
+
+    <div class="ingredientes">
+      <b>Ingredientes:</b><br>
+      Durazno, leche, helado de vainilla,
+      tapioca y jarabe de durazno.
+    </div>
+
+    <div class="precio">Desde $35 MXN</div>
+
+    <button class="btn" onclick="elegir('Duraznela')">
+      Personalizar bebida
+    </button>
+ </div>
+</div>
+
+</div>
+</section>
+
+<!-- PERSONALIZACION -->
+
+<section class="personaliza" id="personaliza">
+
+  <div class="titulo">
+    <h2>¡Crea tu TapiTapi! ✨</h2>
+    <p>Personaliza cada detalle de tu bebida.</p>
+  </div>
+
+  <div class="formulario">
+
+    <label class="titulo-campo" for="sabor">
+      1. Elige tu sabor
+    </label>
+
+    <select id="sabor">
+      <option value="Fresilu">🍓 Fresilu - Fresa</option>
+      <option value="Mangus">🥭 Mangus - Mango</option>
+      <option value="Baya Mía">🫐 Baya Mía - Frutos rojos</option>
+      <option value="Duraznela">🍑 Duraznela - Durazno</option>
+    </select>
+
+    <label class="titulo-campo" for="tamano">
+      2. Elige el tamaño
+    </label>
+
+    <select id="tamano">
+      <option value="Mediano">Mediano (200 ml) - $35</option>
+      <option value="Grande">Grande (300 ml) - $45</option>
+    </select>
+
+    <label class="titulo-campo" for="leche">
+      3. Tipo de leche
+    </label>
+
+    <select id="leche">
+      <option value="Leche entera">Leche entera</option>
+      <option value="Leche deslactosada">Leche deslactosada</option>
+    </select>
+
+    <label class="titulo-campo">
+      4. ¿Quieres crema batida?
+    </label>
+
+    <div class="opcion">
+      <label>
+        <input type="radio" name="batida" value="Con crema batida" checked>
+        Con crema batida
+      </label>
+    </div>
+
+    <div class="opcion">
+      <label>
+        <input type="radio" name="batida" value="Sin crema batida">
+        Sin crema batida
+      </label>
+    </div>
+
+    <label class="titulo-campo" for="azucar">
+      5. ¿Con o sin azúcar?
+    </label>
+
+    <select id="azucar">
+      <option value="Con azúcar">Con azúcar</option>
+      <option value="Sin azúcar">Sin azúcar</option>
+    </select>
+
+    <label class="titulo-campo">
+      6. Agrega tus complementos
+    </label>
+
+    <div class="opcion">
+      <label>
+        <input type="checkbox" id="crema">
+        Crema pastelera (+$8)
+      </label>
+    </div>
+
+    <div class="opcion">
+      <label>
+        <input type="checkbox" id="fruta">
+        Trozos de fruta (+$10)
+      </label>
+    </div>
+
+    <button class="agregar" onclick="agregarCarrito()">
+      🛒 Agregar al carrito
+    </button>
+
+  </div>
+</section>
+
+<!-- CARRITO -->
+
+<section class="carrito" id="carrito">
+
+  <div class="titulo">
+    <h2>🛒 Mi carrito</h2>
+    <p>¡Aquí aparecen tus malteadas personalizadas!</p>
+  </div>
+
+  <div class="carrito-contenido">
+
+    <div id="lista">
+      <div class="vacio">
+        Todavía no tienes productos en tu carrito. 💗
+      </div>
+    </div>
+
+    <div class="total">
+      Total: $<span id="total">0</span> MXN
+    </div>
+
+    <button class="comprar" onclick="finalizarCompra()">
+      ¡Confirmar mi pedido! 💕
+    </button>
+
+  </div>
+</section>
+
+<footer>
+  <h2>🧋 TapiTapi</h2>
+  <p>Tu antojo, tu tapioca.</p>
+  <p>Gracias por elegirnos. 💗</p>
+  <p>© 2026 TapiTapi</p>
+</footer>
+
+<script>
+
+/* PRECIOS */
+
+const precios = {
+  "Fresilu": 35,
+  "Mangus": 35,
+  "Baya Mía": 38,
+  "Duraznela": 35
+};
+
+let carrito = [];
+
+/* ELEGIR PRODUCTO */
+
+function elegir(nombre) {
+  document.getElementById("sabor").value = nombre;
+
+  document.getElementById("personaliza").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+/* AGREGAR PRODUCTO */
+
+function agregarCarrito() {
+
+  const sabor = document.getElementById("sabor").value;
+  const tamano = document.getElementById("tamano").value;
+  const leche = document.getElementById("leche").value;
+  const azucar = document.getElementById("azucar").value;
+
+  const batida = document.querySelector(
+    'input[name="batida"]:checked'
+  ).value;
+
+  const crema = document.getElementById("crema").checked;
+  const fruta = document.getElementById("fruta").checked;
+
+  let precio = tamano === "Grande" ? 45 : precios[sabor];
+
+  let extras = [];
+
+  if (crema) {
+    precio += 8;
+    extras.push("Crema pastelera");
+  }
+
+  if (fruta) {
+    precio += 10;
+    extras.push("Trozos de fruta");
+  }
+
+  carrito.push({
+    sabor,
+    tamano,
+    leche,
+    azucar,
+    batida,
+    extras,
+    precio
+  });
+
+  actualizar();
+
+  document.getElementById("crema").checked = false;
+  document.getElementById("fruta").checked = false;
+
+  alert("¡Tu malteada se agregó correctamente! 🧋");
+
+  document.getElementById("carrito").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+/* ACTUALIZAR CARRITO */
+
+function actualizar() {
+
+  const lista = document.getElementById("lista");
+  const totalTexto = document.getElementById("total");
+  const contador = document.getElementById("contador");
+
+  lista.innerHTML = "";
+
+  let total = 0;
+
+  if (carrito.length === 0) {
+    lista.innerHTML =
+      '<div class="vacio">Todavía no tienes productos en tu carrito. 💗</div>';
+  }
+
+  carrito.forEach((p, i) => {
+
+    total += p.precio;
+
+    const item = document.createElement("div");
+    item.className = "item";
+
+    const detalles = document.createElement("div");
+
+    const nombre = document.createElement("strong");
+    nombre.textContent = p.sabor;
+
+    const descripcion = document.createElement("small");
+    descripcion.textContent =
+      p.tamano + " | " +
+      p.leche + " | " +
+      p.batida + " | " +
+      p.azucar + " | " +
+      (p.extras.length ? p.extras.join(", ") : "Sin complementos");
+
+    detalles.appendChild(nombre);
+    detalles.appendChild(descripcion);
+
+    const acciones = document.createElement("div");
+
+    const precio = document.createElement("strong");
+    precio.textContent = "$" + p.precio;
+
+    const eliminar = document.createElement("button");
+    eliminar.textContent = "Eliminar";
+
+    eliminar.onclick = function() {
+      carrito.splice(i, 1);
+      actualizar();
+    };
+
+    acciones.appendChild(precio);
+    acciones.appendChild(document.createElement("br"));
+    acciones.appendChild(eliminar);
+
+    item.appendChild(detalles);
+    item.appendChild(acciones);
+
+    lista.appendChild(item);
+  });
+
+  totalTexto.textContent = total;
+  contador.textContent = carrito.length;
+}
+
+/* IR AL CARRITO */
+
+function irCarrito() {
+  document.getElementById("carrito").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+/* CONFIRMAR PEDIDO */
+
+function finalizarCompra() {
+
+  if (carrito.length === 0) {
+    alert("¡Tu carrito está vacío! Agrega una malteada primero. 💗");
+    return;
+  }
+
+  let mensaje = "TU PEDIDO EN TAPITAPI\n\n";
+
+  carrito.forEach((p, i) => {
+
+    mensaje +=
+      (i + 1) + ". " + p.sabor + "\n" +
+      "Tamaño: " + p.tamano + "\n" +
+      "Leche: " + p.leche + "\n" +
+      "Crema batida: " + p.batida + "\n" +
+      "Azúcar: " + p.azucar + "\n" +
+      "Complementos: " +
+      (p.extras.length ? p.extras.join(", ") : "Ninguno") +
+      "\nPrecio: $" + p.precio + " MXN\n\n";
+  });
+
+  const total = carrito.reduce(
+    (suma, p) => suma + p.precio, 0
+  );
+
+  mensaje += "TOTAL: $" + total + " MXN";
+
+  alert(mensaje + "\n\n¡Gracias por elegir TapiTapi! 🧋");
+}
+
+</script>
+
+</body>
+</html>
